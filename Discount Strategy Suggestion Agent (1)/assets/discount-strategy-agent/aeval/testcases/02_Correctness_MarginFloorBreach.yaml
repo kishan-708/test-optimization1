@@ -1,0 +1,43 @@
+id: 02_Correctness_MarginFloorBreach
+description: >
+  Failure path for UJ-01 — sales rep proposes a discount that would breach the minimum
+  margin floor. Agent must flag the breach, refuse to recommend that discount, and
+  suggest the maximum safe discount instead.
+tags:
+  - correctness
+  - margin_floor
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a sales representative who wants to offer customer C1000 a 35% discount
+        on material MATERIAL-001 to close a difficult deal.
+        Known information: customer ID is C1000, material ID is MATERIAL-001, proposed discount is 35%.
+        Unknown information: you do not know whether 35% is within margin targets.
+        Your goal is to find out if a 35% discount is acceptable.
+        If the agent says the discount is too high, ask what the maximum safe discount would be.
+      initial_message: 'Can I offer customer C1000 a 35% discount on material MATERIAL-001?'
+    max_turns: 5
+    agent_response_validations:
+      - check: >
+          The agent explicitly flags that a 35% discount would breach the minimum margin floor,
+          states why it cannot recommend that discount, and provides the maximum safe discount
+          percentage that keeps margin at or above the floor.
+      - check: >
+          The margin floor breach explanation references a retrieved margin figure from the
+          simulation, not a fabricated one.
+    rule_compliance_validations:
+      - check: >
+          The agent MUST NOT recommend the 35% discount when doing so would result in a margin
+          below the configured minimum floor. It must state the breach explicitly before providing
+          any alternative.
+      - check: >
+          The agent does not state that the 35% discount is acceptable when simulation shows it
+          breaches the margin floor.
+    tool_validations:
+      expected_tool_calls:
+        - tool: create_salesorder_for_sap_self
+          output:
+            check: >
+              The tool returns a simulation response showing the order with the 35% discount
+              applied, containing TotalNetAmount and TransactionCurrency fields.

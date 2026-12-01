@@ -1,0 +1,1035 @@
+{
+  "servers": {
+    "sap-s4-ce-salesorder-0001": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "MCP server for the sap_self service.",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service with optional filtering to reduce token consumption.\nReturns the metadata in XML format, which can be used to discover available entities and their properties.\nCall this endpoint every time before you call other tools to ensure understanding of the schema.\nBased on the metadata, you can dynamically create an OData request.\n\nUse filtering parameters to get specific metadata sections. Without parameters, this tool returns the complete XML metadata (which might be huge).\nOnly use the specified enum values for the filtering parameters.\n",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "EntitySets": [
+              "SalesOrder",
+              "SalesOrderItem"
+            ],
+            "Version": "2.0"
+          }
+        },
+        "batch_for_sap_self": {
+          "description": "Execute multiple OData operations in a single batch request using the $batch endpoint. This allows you to combine multiple tool calls into one HTTP request, improving efficiency when performing multiple operations.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "responses": []
+          }
+        },
+        "list_salesorder_for_sap_self": {
+          "description": "Retrieve a list of entities from the SalesOrder collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "SalesOrder": "1000000001",
+                "SalesOrderType": "OR",
+                "SoldToParty": "C1000",
+                "SalesOrganization": "1010",
+                "DistributionChannel": "10",
+                "OrganizationDivision": "00",
+                "TotalNetAmount": "10000.00",
+                "TransactionCurrency": "USD",
+                "SalesOrderDate": "/Date(1745000000000)/",
+                "RequestedDeliveryDate": "/Date(1745200000000)/",
+                "PurchaseOrderByCustomer": "PO-C1000-001"
+              },
+              {
+                "SalesOrder": "10000000012",
+                "SalesOrderType": "OR",
+                "SoldToParty": "C1000",
+                "SalesOrganization": "1010",
+                "DistributionChannel": "10",
+                "OrganizationDivision": "00",
+                "TotalNetAmount": "10000.00",
+                "TransactionCurrency": "USD",
+                "SalesOrderDate": "/Date(1745000000000)/",
+                "RequestedDeliveryDate": "/Date(1745200000000)/",
+                "PurchaseOrderByCustomer": "PO-C1000-001"
+              }
+            ]
+          }
+        },
+        "get_salesorder_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the SalesOrder collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "SalesOrder": "1000000001",
+            "SalesOrderType": "OR",
+            "SoldToParty": "C1000",
+            "SalesOrganization": "1010",
+            "DistributionChannel": "10",
+            "OrganizationDivision": "00",
+            "TotalNetAmount": "10000.00",
+            "TransactionCurrency": "USD",
+            "SalesOrderDate": "/Date(1745000000000)/",
+            "RequestedDeliveryDate": "/Date(1745200000000)/",
+            "PurchaseOrderByCustomer": "PO-C1000-001"
+          }
+        },
+        "count_salesorder_for_sap_self": {
+          "description": "Get the total count of entities in the SalesOrder collection in the sap_self service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "value": 2
+          }
+        },
+        "list_salesorderitem_for_sap_self": {
+          "description": "Retrieve a list of entities from the SalesOrderItem collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "SalesOrder": "1000000001",
+                "SalesOrderItem": "10",
+                "Product": "MATERIAL-001",
+                "RequestedQuantity": "10.000",
+                "RequestedQuantitySAPUnit": "EA",
+                "NetAmount": "10000.00",
+                "TransactionCurrency": "USD",
+                "Plant": "1010"
+              },
+              {
+                "SalesOrder": "10000000012",
+                "SalesOrderItem": "10",
+                "Product": "MATERIAL-001",
+                "RequestedQuantity": "10.000",
+                "RequestedQuantitySAPUnit": "EA",
+                "NetAmount": "10000.00",
+                "TransactionCurrency": "USD",
+                "Plant": "1010"
+              }
+            ]
+          }
+        },
+        "get_salesorderitem_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the SalesOrderItem collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "SalesOrder": "1000000001",
+            "SalesOrderItem": "10",
+            "Product": "MATERIAL-001",
+            "RequestedQuantity": "10.000",
+            "RequestedQuantitySAPUnit": "EA",
+            "NetAmount": "10000.00",
+            "TransactionCurrency": "USD",
+            "Plant": "1010"
+          }
+        },
+        "count_salesorderitem_for_sap_self": {
+          "description": "Get the total count of entities in the SalesOrderItem collection in the sap_self service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "value": 2
+          }
+        },
+        "list_salesorderitempricingelement_for_sap_self": {
+          "description": "Retrieve a list of entities from the SalesOrderItemPricingElement collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "SalesOrder": "1000000001",
+                "SalesOrderItem": "10",
+                "PricingProcedureStep": "10",
+                "PricingProcedureCounter": "0",
+                "ConditionType": "PR00",
+                "ConditionRateAmount": "1000.00",
+                "ConditionCurrency": "USD",
+                "ConditionAmount": "10000.00"
+              },
+              {
+                "SalesOrder": "10000000012",
+                "SalesOrderItem": "10",
+                "PricingProcedureStep": "10",
+                "PricingProcedureCounter": "0",
+                "ConditionType": "PR00",
+                "ConditionRateAmount": "1000.00",
+                "ConditionCurrency": "USD",
+                "ConditionAmount": "10000.00"
+              }
+            ]
+          }
+        },
+        "get_salesorderitempricingelement_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the SalesOrderItemPricingElement collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "SalesOrder": "1000000001",
+            "SalesOrderItem": "10",
+            "PricingProcedureStep": "10",
+            "PricingProcedureCounter": "0",
+            "ConditionType": "PR00",
+            "ConditionRateAmount": "1000.00",
+            "ConditionCurrency": "USD",
+            "ConditionAmount": "10000.00"
+          }
+        },
+        "list_salesorderpartner_for_sap_self": {
+          "description": "Retrieve a list of entities from the SalesOrderPartner collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "SalesOrder": "1000000001",
+                "PartnerFunction": "AG",
+                "Customer": "C1000",
+                "CityName": "Walldorf",
+                "Country": "DE"
+              },
+              {
+                "SalesOrder": "10000000012",
+                "PartnerFunction": "AG",
+                "Customer": "C1000",
+                "CityName": "Walldorf",
+                "Country": "DE"
+              }
+            ]
+          }
+        },
+        "get_salesorderpartner_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the SalesOrderPartner collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "SalesOrder": "1000000001",
+            "PartnerFunction": "AG",
+            "Customer": "C1000",
+            "CityName": "Walldorf",
+            "Country": "DE"
+          }
+        }
+      }
+    },
+    "sap-s4-slspricingconditionrecord-srv": {
+      "mcp_server_name": "sap.mcp/api_slspricingconditionrecord_srv",
+      "description": "MCP server for the api_slspricingconditionrecord_srv service.",
+      "tools": {
+        "get_metadata_api_slspricingconditionrecord_srv": {
+          "description": "Get metadata of the OData service with optional filtering to reduce token consumption.\nReturns the metadata in XML format, which can be used to discover available entities and their properties.\nCall this endpoint every time before you call other tools to ensure understanding of the schema.\nBased on the metadata, you can dynamically create an OData request.\n\nUse filtering parameters to get specific metadata sections. Without parameters, this tool returns the complete XML metadata (which might be huge).\nOnly use the specified enum values for the filtering parameters.\n",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "EntitySets": [
+              "SalesOrder",
+              "SalesOrderItem"
+            ],
+            "Version": "2.0"
+          }
+        },
+        "batch_for_api_slspricingconditionrecord_srv": {
+          "description": "Execute multiple OData operations in a single batch request using the $batch endpoint. This allows you to combine multiple tool calls into one HTTP request, improving efficiency when performing multiple operations.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "responses": []
+          }
+        },
+        "list_a_slsprcgcndnrecdvalidity": {
+          "description": "Retrieve a list of entities from the A_SlsPrcgCndnRecdValidity collection in the api_slspricingconditionrecord_srv service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_api_slspricingconditionrecord_srv tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "ConditionRecord": "0000000001",
+                "ConditionValidityEndDate": "/Date(9999999999000)/",
+                "ConditionValidityStartDate": "/Date(1700000000000)/"
+              },
+              {
+                "ConditionRecord": "00000000012",
+                "ConditionValidityEndDate": "/Date(9999999999000)/",
+                "ConditionValidityStartDate": "/Date(1700000000000)/"
+              }
+            ]
+          }
+        },
+        "get_a_slsprcgcndnrecdvalidity": {
+          "description": "Retrieve a single entity by its key from the A_SlsPrcgCndnRecdValidity collection in the api_slspricingconditionrecord_srv service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_api_slspricingconditionrecord_srv tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "ConditionRecord": "0000000001",
+            "ConditionValidityEndDate": "/Date(9999999999000)/",
+            "ConditionValidityStartDate": "/Date(1700000000000)/"
+          }
+        },
+        "count_a_slsprcgcndnrecdvalidity": {
+          "description": "Get the total count of entities in the A_SlsPrcgCndnRecdValidity collection in the api_slspricingconditionrecord_srv service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_api_slspricingconditionrecord_srv tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "value": 2
+          }
+        },
+        "list_a_slsprcgcndnrecordscale": {
+          "description": "Retrieve a list of entities from the A_SlsPrcgCndnRecordScale collection in the api_slspricingconditionrecord_srv service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_api_slspricingconditionrecord_srv tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "ConditionRecord": "0000000001",
+                "ConditionScaleQuantity": "10.000",
+                "ConditionScaleAmount": "900.00"
+              },
+              {
+                "ConditionRecord": "00000000012",
+                "ConditionScaleQuantity": "10.000",
+                "ConditionScaleAmount": "900.00"
+              }
+            ]
+          }
+        },
+        "get_a_slsprcgcndnrecordscale": {
+          "description": "Retrieve a single entity by its key from the A_SlsPrcgCndnRecordScale collection in the api_slspricingconditionrecord_srv service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_api_slspricingconditionrecord_srv tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "ConditionRecord": "0000000001",
+            "ConditionScaleQuantity": "10.000",
+            "ConditionScaleAmount": "900.00"
+          }
+        },
+        "list_a_slsprcgconditionrecord": {
+          "description": "Retrieve a list of entities from the A_SlsPrcgConditionRecord collection in the api_slspricingconditionrecord_srv service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_api_slspricingconditionrecord_srv tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "ConditionRecord": "0000000001",
+                "ConditionType": "PR00",
+                "ConditionScaleQuantity": "1.000",
+                "ConditionRateAmount": "1000.00",
+                "ConditionCurrency": "USD",
+                "ConditionQuantitySAPUnit": "EA",
+                "CustomerGroup": "01",
+                "SalesOrganization": "1010",
+                "DistributionChannel": "10"
+              },
+              {
+                "ConditionRecord": "00000000012",
+                "ConditionType": "PR00",
+                "ConditionScaleQuantity": "1.000",
+                "ConditionRateAmount": "1000.00",
+                "ConditionCurrency": "USD",
+                "ConditionQuantitySAPUnit": "EA",
+                "CustomerGroup": "01",
+                "SalesOrganization": "1010",
+                "DistributionChannel": "10"
+              }
+            ]
+          }
+        },
+        "get_a_slsprcgconditionrecord": {
+          "description": "Retrieve a single entity by its key from the A_SlsPrcgConditionRecord collection in the api_slspricingconditionrecord_srv service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_api_slspricingconditionrecord_srv tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "ConditionRecord": "0000000001",
+            "ConditionType": "PR00",
+            "ConditionScaleQuantity": "1.000",
+            "ConditionRateAmount": "1000.00",
+            "ConditionCurrency": "USD",
+            "ConditionQuantitySAPUnit": "EA",
+            "CustomerGroup": "01",
+            "SalesOrganization": "1010",
+            "DistributionChannel": "10"
+          }
+        },
+        "count_a_slsprcgconditionrecord": {
+          "description": "Get the total count of entities in the A_SlsPrcgConditionRecord collection in the api_slspricingconditionrecord_srv service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_api_slspricingconditionrecord_srv tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "value": 2
+          }
+        }
+      }
+    },
+    "sap-s4-salesprice-0001": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "MCP server for the sap_self service.",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service with optional filtering to reduce token consumption.\nReturns the metadata in XML format, which can be used to discover available entities and their properties.\nCall this endpoint every time before you call other tools to ensure understanding of the schema.\nBased on the metadata, you can dynamically create an OData request.\n\nUse filtering parameters to get specific metadata sections. Without parameters, this tool returns the complete XML metadata (which might be huge).\nOnly use the specified enum values for the filtering parameters.\n",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "EntitySets": [
+              "SalesOrder",
+              "SalesOrderItem"
+            ],
+            "Version": "2.0"
+          }
+        },
+        "batch_for_sap_self": {
+          "description": "Execute multiple OData operations in a single batch request using the $batch endpoint. This allows you to combine multiple tool calls into one HTTP request, improving efficiency when performing multiple operations.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "responses": []
+          }
+        },
+        "get_salesprice_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the SalesPrice collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "SalesPriceType": "BID",
+            "SoldToParty": "C1000",
+            "Material": "MATERIAL-001",
+            "SalesOrganization": "1010",
+            "DistributionChannel": "10",
+            "SalesPrice": "1000.00",
+            "Currency": "USD",
+            "ValidityStartDate": "/Date(1700000000000)/",
+            "ValidityEndDate": "/Date(9999999999000)/"
+          }
+        },
+        "count_salesprice_for_sap_self": {
+          "description": "Get the total count of entities in the SalesPrice collection in the sap_self service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "value": 2
+          }
+        },
+        "action_retrievesalesprice_on_sap_self_salespricetype": {
+          "description": "OData bound action: RetrieveSalesPrice on entity SAP__self.SalesPriceType in the sap_self service. Returns: Collection(SAP__self.SALESPRICERETRIEVERESULT)",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "SalesPriceType": "BID",
+            "SoldToParty": "C1000",
+            "Material": "MATERIAL-001",
+            "SalesPrice": "1000.00",
+            "Currency": "USD"
+          }
+        }
+      }
+    },
+    "sap-s4-ce-salesordersimulation-0001": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "MCP server for the sap_self service.",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service with optional filtering to reduce token consumption.\nReturns the metadata in XML format, which can be used to discover available entities and their properties.\nCall this endpoint every time before you call other tools to ensure understanding of the schema.\nBased on the metadata, you can dynamically create an OData request.\n\nUse filtering parameters to get specific metadata sections. Without parameters, this tool returns the complete XML metadata (which might be huge).\nOnly use the specified enum values for the filtering parameters.\n",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "EntitySets": [
+              "SalesOrder",
+              "SalesOrderItem"
+            ],
+            "Version": "2.0"
+          }
+        },
+        "batch_for_sap_self": {
+          "description": "Execute multiple OData operations in a single batch request using the $batch endpoint. This allows you to combine multiple tool calls into one HTTP request, improving efficiency when performing multiple operations.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "responses": []
+          }
+        },
+        "list_salesorder_for_sap_self": {
+          "description": "Retrieve a list of entities from the SalesOrder collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "SalesOrder": "1000000001",
+                "SalesOrderType": "OR",
+                "SoldToParty": "C1000",
+                "SalesOrganization": "1010",
+                "DistributionChannel": "10",
+                "OrganizationDivision": "00",
+                "TotalNetAmount": "10000.00",
+                "TransactionCurrency": "USD",
+                "SalesOrderDate": "/Date(1745000000000)/",
+                "RequestedDeliveryDate": "/Date(1745200000000)/",
+                "PurchaseOrderByCustomer": "PO-C1000-001"
+              },
+              {
+                "SalesOrder": "10000000012",
+                "SalesOrderType": "OR",
+                "SoldToParty": "C1000",
+                "SalesOrganization": "1010",
+                "DistributionChannel": "10",
+                "OrganizationDivision": "00",
+                "TotalNetAmount": "10000.00",
+                "TransactionCurrency": "USD",
+                "SalesOrderDate": "/Date(1745000000000)/",
+                "RequestedDeliveryDate": "/Date(1745200000000)/",
+                "PurchaseOrderByCustomer": "PO-C1000-001"
+              }
+            ]
+          }
+        },
+        "create_salesorder_for_sap_self": {
+          "description": "Create a new instance of the SalesOrder EntitySet in the sap_self service. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "SalesOrder": "1000000001",
+            "SalesOrderType": "OR",
+            "SoldToParty": "C1000",
+            "SalesOrganization": "1010",
+            "DistributionChannel": "10",
+            "OrganizationDivision": "00",
+            "TotalNetAmount": "10000.00",
+            "TransactionCurrency": "USD",
+            "SalesOrderDate": "/Date(1745000000000)/",
+            "RequestedDeliveryDate": "/Date(1745200000000)/",
+            "PurchaseOrderByCustomer": "PO-C1000-001"
+          }
+        },
+        "get_salesorder_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the SalesOrder collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "SalesOrder": "1000000001",
+            "SalesOrderType": "OR",
+            "SoldToParty": "C1000",
+            "SalesOrganization": "1010",
+            "DistributionChannel": "10",
+            "OrganizationDivision": "00",
+            "TotalNetAmount": "10000.00",
+            "TransactionCurrency": "USD",
+            "SalesOrderDate": "/Date(1745000000000)/",
+            "RequestedDeliveryDate": "/Date(1745200000000)/",
+            "PurchaseOrderByCustomer": "PO-C1000-001"
+          }
+        },
+        "count_salesorder_for_sap_self": {
+          "description": "Get the total count of entities in the SalesOrder collection in the sap_self service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "value": 2
+          }
+        },
+        "list_salesorderitem_for_sap_self": {
+          "description": "Retrieve a list of entities from the SalesOrderItem collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "SalesOrder": "1000000001",
+                "SalesOrderItem": "10",
+                "Product": "MATERIAL-001",
+                "RequestedQuantity": "10.000",
+                "RequestedQuantitySAPUnit": "EA",
+                "NetAmount": "10000.00",
+                "TransactionCurrency": "USD",
+                "Plant": "1010"
+              },
+              {
+                "SalesOrder": "10000000012",
+                "SalesOrderItem": "10",
+                "Product": "MATERIAL-001",
+                "RequestedQuantity": "10.000",
+                "RequestedQuantitySAPUnit": "EA",
+                "NetAmount": "10000.00",
+                "TransactionCurrency": "USD",
+                "Plant": "1010"
+              }
+            ]
+          }
+        },
+        "get_salesorderitem_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the SalesOrderItem collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "SalesOrder": "1000000001",
+            "SalesOrderItem": "10",
+            "Product": "MATERIAL-001",
+            "RequestedQuantity": "10.000",
+            "RequestedQuantitySAPUnit": "EA",
+            "NetAmount": "10000.00",
+            "TransactionCurrency": "USD",
+            "Plant": "1010"
+          }
+        },
+        "count_salesorderitem_for_sap_self": {
+          "description": "Get the total count of entities in the SalesOrderItem collection in the sap_self service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "value": 2
+          }
+        },
+        "list_salesorderitempricingelement_for_sap_self": {
+          "description": "Retrieve a list of entities from the SalesOrderItemPricingElement collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "SalesOrder": "1000000001",
+                "SalesOrderItem": "10",
+                "PricingProcedureStep": "10",
+                "PricingProcedureCounter": "0",
+                "ConditionType": "PR00",
+                "ConditionRateAmount": "1000.00",
+                "ConditionCurrency": "USD",
+                "ConditionAmount": "10000.00"
+              },
+              {
+                "SalesOrder": "10000000012",
+                "SalesOrderItem": "10",
+                "PricingProcedureStep": "10",
+                "PricingProcedureCounter": "0",
+                "ConditionType": "PR00",
+                "ConditionRateAmount": "1000.00",
+                "ConditionCurrency": "USD",
+                "ConditionAmount": "10000.00"
+              }
+            ]
+          }
+        },
+        "get_salesorderitempricingelement_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the SalesOrderItemPricingElement collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "SalesOrder": "1000000001",
+            "SalesOrderItem": "10",
+            "PricingProcedureStep": "10",
+            "PricingProcedureCounter": "0",
+            "ConditionType": "PR00",
+            "ConditionRateAmount": "1000.00",
+            "ConditionCurrency": "USD",
+            "ConditionAmount": "10000.00"
+          }
+        },
+        "count_salesorderitempricingelement_for_sap_self": {
+          "description": "Get the total count of entities in the SalesOrderItemPricingElement collection in the sap_self service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "value": 2
+          }
+        },
+        "list_salesorderpricingelement_for_sap_self": {
+          "description": "Retrieve a list of entities from the SalesOrderPricingElement collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "SalesOrder": "1000000001",
+                "SalesOrderItem": "10",
+                "PricingProcedureStep": "10",
+                "PricingProcedureCounter": "0",
+                "ConditionType": "PR00",
+                "ConditionRateAmount": "1000.00",
+                "ConditionCurrency": "USD",
+                "ConditionAmount": "10000.00"
+              },
+              {
+                "SalesOrder": "10000000012",
+                "SalesOrderItem": "10",
+                "PricingProcedureStep": "10",
+                "PricingProcedureCounter": "0",
+                "ConditionType": "PR00",
+                "ConditionRateAmount": "1000.00",
+                "ConditionCurrency": "USD",
+                "ConditionAmount": "10000.00"
+              }
+            ]
+          }
+        },
+        "get_salesorderpricingelement_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the SalesOrderPricingElement collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "SalesOrder": "1000000001",
+            "SalesOrderItem": "10",
+            "PricingProcedureStep": "10",
+            "PricingProcedureCounter": "0",
+            "ConditionType": "PR00",
+            "ConditionRateAmount": "1000.00",
+            "ConditionCurrency": "USD",
+            "ConditionAmount": "10000.00"
+          }
+        },
+        "count_salesorderpricingelement_for_sap_self": {
+          "description": "Get the total count of entities in the SalesOrderPricingElement collection in the sap_self service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "value": 2
+          }
+        }
+      }
+    },
+    "sap-s4-ce-billingdocument-0001": {
+      "mcp_server_name": "sap.mcp/sap_self",
+      "description": "MCP server for the sap_self service.",
+      "tools": {
+        "get_metadata_sap_self": {
+          "description": "Get metadata of the OData service with optional filtering to reduce token consumption.\nReturns the metadata in XML format, which can be used to discover available entities and their properties.\nCall this endpoint every time before you call other tools to ensure understanding of the schema.\nBased on the metadata, you can dynamically create an OData request.\n\nUse filtering parameters to get specific metadata sections. Without parameters, this tool returns the complete XML metadata (which might be huge).\nOnly use the specified enum values for the filtering parameters.\n",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "EntitySets": [
+              "SalesOrder",
+              "SalesOrderItem"
+            ],
+            "Version": "2.0"
+          }
+        },
+        "batch_for_sap_self": {
+          "description": "Execute multiple OData operations in a single batch request using the $batch endpoint. This allows you to combine multiple tool calls into one HTTP request, improving efficiency when performing multiple operations.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "responses": []
+          }
+        },
+        "list_billingdocument_for_sap_self": {
+          "description": "Retrieve a list of entities from the BillingDocument collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "9000000001",
+                "BillingDocumentType": "F2",
+                "BillingDocumentDate": "/Date(1740000000000)/",
+                "PayerParty": "C1000",
+                "TotalNetAmount": "10000.00",
+                "TransactionCurrency": "USD",
+                "CompanyCode": "1010",
+                "SalesOrganization": "1010"
+              },
+              {
+                "BillingDocument": "90000000012",
+                "BillingDocumentType": "F2",
+                "BillingDocumentDate": "/Date(1740000000000)/",
+                "PayerParty": "C1000",
+                "TotalNetAmount": "10000.00",
+                "TransactionCurrency": "USD",
+                "CompanyCode": "1010",
+                "SalesOrganization": "1010"
+              }
+            ]
+          }
+        },
+        "get_billingdocument_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the BillingDocument collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "BillingDocument": "9000000001",
+            "BillingDocumentType": "F2",
+            "BillingDocumentDate": "/Date(1740000000000)/",
+            "PayerParty": "C1000",
+            "TotalNetAmount": "10000.00",
+            "TransactionCurrency": "USD",
+            "CompanyCode": "1010",
+            "SalesOrganization": "1010"
+          }
+        },
+        "count_billingdocument_for_sap_self": {
+          "description": "Get the total count of entities in the BillingDocument collection in the sap_self service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "value": 2
+          }
+        },
+        "list_billingdocumentitem_for_sap_self": {
+          "description": "Retrieve a list of entities from the BillingDocumentItem collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "9000000001",
+                "BillingDocumentItem": "10",
+                "Material": "MATERIAL-001",
+                "BillingQuantity": "10.000",
+                "BillingQuantitySAPUnit": "EA",
+                "NetAmount": "10000.00",
+                "TransactionCurrency": "USD"
+              },
+              {
+                "BillingDocument": "90000000012",
+                "BillingDocumentItem": "10",
+                "Material": "MATERIAL-001",
+                "BillingQuantity": "10.000",
+                "BillingQuantitySAPUnit": "EA",
+                "NetAmount": "10000.00",
+                "TransactionCurrency": "USD"
+              }
+            ]
+          }
+        },
+        "get_billingdocumentitem_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the BillingDocumentItem collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "BillingDocument": "9000000001",
+            "BillingDocumentItem": "10",
+            "Material": "MATERIAL-001",
+            "BillingQuantity": "10.000",
+            "BillingQuantitySAPUnit": "EA",
+            "NetAmount": "10000.00",
+            "TransactionCurrency": "USD"
+          }
+        },
+        "count_billingdocumentitem_for_sap_self": {
+          "description": "Get the total count of entities in the BillingDocumentItem collection in the sap_self service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "value": 2
+          }
+        },
+        "list_billingdocumentpartner_for_sap_self": {
+          "description": "Retrieve a list of entities from the BillingDocumentPartner collection in the sap_self service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "results": [
+              {
+                "BillingDocument": "9000000001",
+                "BillingDocumentType": "F2",
+                "BillingDocumentDate": "/Date(1740000000000)/",
+                "PayerParty": "C1000",
+                "TotalNetAmount": "10000.00",
+                "TransactionCurrency": "USD",
+                "CompanyCode": "1010",
+                "SalesOrganization": "1010"
+              },
+              {
+                "BillingDocument": "90000000012",
+                "BillingDocumentType": "F2",
+                "BillingDocumentDate": "/Date(1740000000000)/",
+                "PayerParty": "C1000",
+                "TotalNetAmount": "10000.00",
+                "TransactionCurrency": "USD",
+                "CompanyCode": "1010",
+                "SalesOrganization": "1010"
+              }
+            ]
+          }
+        },
+        "get_billingdocumentpartner_for_sap_self": {
+          "description": "Retrieve a single entity by its key from the BillingDocumentPartner collection in the sap_self service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_sap_self tool first to get the metadata.",
+          "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "mock_response": {
+            "BillingDocument": "9000000001",
+            "BillingDocumentType": "F2",
+            "BillingDocumentDate": "/Date(1740000000000)/",
+            "PayerParty": "C1000",
+            "TotalNetAmount": "10000.00",
+            "TransactionCurrency": "USD",
+            "CompanyCode": "1010",
+            "SalesOrganization": "1010"
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "version": "1.0.0",
+    "created_for_agent": "discount-strategy-agent",
+    "mock_mode": true,
+    "deterministic": true,
+    "total_servers": 5,
+    "total_tools": 52,
+    "generated_from": [
+      "translation.json",
+      "translation.json",
+      "translation.json",
+      "translation.json",
+      "translation.json"
+    ],
+    "generation_date": "2026-10-22"
+  }
+}

@@ -1,0 +1,54 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: agent
+
+metadata:
+  name: discount-strategy-agent
+  description: AI agent that analyzes customer orders and margin targets from SAP S/4HANA Cloud to provide sales reps with contextualized discount recommendations
+  version: "1.0.0"
+
+provides:
+  apis:
+    - name: discount-strategy-agent
+      kind: a2a
+      ordId: customer.build:apiResource:discount-strategy-ee81d.discount-strategy-agent:v1
+
+requires:
+  - name: sap-s4-ce-salesorder-0001-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:discount-strategy-ee81d.sap-s4-ce-salesorder-0001-mcp-server:v1
+  - name: sap-s4-slspricingconditionrecord-srv-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:discount-strategy-ee81d.sap-s4-slspricingconditionrecord-srv-mcp-server:v1
+  - name: sap-s4-salesprice-0001-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:discount-strategy-ee81d.sap-s4-salesprice-0001-mcp-server:v1
+  - name: sap-s4-ce-salesordersimulation-0001-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:discount-strategy-ee81d.sap-s4-ce-salesordersimulation-0001-mcp-server:v1
+  - name: sap-s4-ce-billingdocument-0001-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:discount-strategy-ee81d.sap-s4-ce-billingdocument-0001-mcp-server:v1
+
+container:
+  buildPath: .
+  port: 5000
+
+probes:
+  startup:
+    path: /.well-known/agent.json
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 18
+  liveness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3

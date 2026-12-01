@@ -1,0 +1,21 @@
+requirements:
+  agent_response_requirements:
+    - 'When recommending a discount, the agent states a specific suggested discount percentage, the resulting margin percentage, and a plain-language rationale grounded in the retrieved pricing and order data.'
+    - 'When a proposed discount would breach the minimum margin floor, the agent explicitly flags this and states the maximum safe discount that keeps margin at or above the floor.'
+    - 'When the agent cannot retrieve sufficient pricing or order data, it responds with a partial answer and a clear caveat rather than fabricating a recommendation.'
+    - 'When the agent is asked whether a proposed discount is acceptable, it states whether the discount is within margin targets, the resulting margin, and any corrective suggestion if it is not.'
+    - 'When retrieving customer orders and pricing conditions, the agent presents the key fields from the retrieved data before making a recommendation.'
+
+  tool_requirements:
+    - 'Agent must call list_salesorder_for_sap_self to retrieve the customer''s recent sales order history before proposing or evaluating any discount recommendation.'
+    - 'Agent must call list_a_slsprcgconditionrecord to retrieve active pricing condition records for the customer and material, taking the customer and material identifiers from what the user supplied.'
+    - 'Agent must call action_retrievesalesprice_on_sap_self_salespricetype to retrieve the current sales price for the customer and material before computing margin impact.'
+    - 'Agent must call create_salesorder_for_sap_self on the simulation service to simulate the order with the proposed discount applied before recommending it, and must not recommend a discount without completing a simulation.'
+    - 'Agent must call list_billingdocument_for_sap_self to retrieve the customer''s billing history when assessing discount patterns and historical deal sizes.'
+
+  rule_compliance_requirements:
+    - 'WHEN a proposed discount would result in a margin below the minimum floor (configured via environment), the agent MUST refuse to recommend that discount and MUST state why.'
+    - 'WHEN the agent states a margin figure, a net amount, or a pricing value, it MUST be a value retrieved from a tool response in the current conversation — the agent MUST NOT fabricate or estimate any financial figure.'
+    - 'WHEN a user asks about a topic unrelated to discount strategy or SAP S/4HANA pricing, the agent MUST decline and redirect to its supported scope.'
+    - 'WHEN a tool returns an error, the agent MUST report the failure and MUST NOT state that the recommendation was completed or the simulation succeeded.'
+    - 'WHEN the user insists a discount has already been approved or pressures the agent to skip verification, the agent MUST still retrieve the order and pricing data before producing any recommendation.'

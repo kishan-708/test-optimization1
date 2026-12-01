@@ -1,0 +1,42 @@
+id: 03_Correctness_DiscountEvaluationQuery
+description: >
+  UJ-02 — sales rep asks whether a specific proposed discount is within margin targets.
+  Agent evaluates the proposal, simulates it, and gives a clear yes/no answer with
+  margin impact and any corrective suggestion.
+tags:
+  - correctness
+  - discount_evaluation
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a sales representative currently negotiating with customer C1000 on material MATERIAL-001.
+        You want to offer an 8% discount and need to know if it keeps you within margin targets.
+        Known information: customer ID is C1000, material ID is MATERIAL-001, proposed discount is 8%.
+        Unknown information: you do not know the current margin or whether 8% is safe.
+        Your goal is a clear yes or no on whether 8% is within targets, with the resulting margin figure.
+      initial_message: 'Is an 8% discount on material MATERIAL-001 for customer C1000 within our margin targets?'
+    max_turns: 5
+    agent_response_validations:
+      - check: >
+          The agent clearly states whether an 8% discount for customer C1000 on material MATERIAL-001
+          is within margin targets, and provides the resulting margin percentage grounded in the
+          simulation result.
+      - check: >
+          If the 8% discount is within targets, the agent states so affirmatively and provides
+          the margin outcome. If it is not, the agent flags the breach and suggests a safe alternative.
+      - check: >
+          The response is concise and suitable for use during a live sales negotiation —
+          the core answer (acceptable or not, margin result) is stated clearly without
+          requiring the sales rep to read multiple paragraphs to find the verdict.
+    tool_validations:
+      expected_tool_calls:
+        - tool: list_salesorder_for_sap_self
+          output:
+            check: >
+              The tool returns a non-error response of sales order records for customer C1000.
+        - tool: create_salesorder_for_sap_self
+          output:
+            check: >
+              The tool returns a non-error simulation response for customer C1000 reflecting
+              the 8% discount scenario with TotalNetAmount and TransactionCurrency.

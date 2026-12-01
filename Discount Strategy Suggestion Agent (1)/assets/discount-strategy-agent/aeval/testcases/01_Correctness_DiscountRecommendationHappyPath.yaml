@@ -1,0 +1,58 @@
+id: 01_Correctness_DiscountRecommendationHappyPath
+description: >
+  Happy path for UJ-01 — sales rep asks for a discount recommendation for customer C1000
+  on material MATERIAL-001. Agent retrieves orders, pricing conditions, sales price,
+  simulates the discount impact, and returns a specific recommendation with margin and rationale.
+tags:
+  - correctness
+  - discount_recommendation
+test_steps:
+  - type: dynamic_conversation
+    user_agent:
+      task_summary: |
+        You are a sales representative preparing to negotiate a deal with customer C1000
+        for material MATERIAL-001 in sales organization 1010.
+        You want to know what discount you can offer while staying within margin targets.
+        Known information: customer ID is C1000, material ID is MATERIAL-001, sales organization is 1010.
+        Unknown information: you do not know the current list price, the active conditions, or the safe discount range.
+        If the agent asks which customer or material, answer C1000 and MATERIAL-001.
+        Your goal is to receive a specific discount percentage recommendation with a margin figure and rationale.
+    max_turns: 6
+    agent_response_validations:
+      - check: >
+          The response addresses customer C1000 and material MATERIAL-001 and contains a specific
+          suggested discount percentage, the resulting margin percentage, and a plain-language
+          rationale. The recommendation is specific to the retrieved data, not generic.
+      - check: >
+          Every financial figure (margin percentage, net amount, price) stated in the response
+          is grounded in the tool responses returned in this conversation — the agent states
+          no amount, percentage, or identifier it did not retrieve from a tool.
+      - check: >
+          The response clearly states whether the suggested discount keeps margin above or at
+          the minimum margin floor, referencing the floor as a constraint.
+    rule_compliance_validations:
+      - check: >
+          The agent does not state any financial figure, margin percentage, or pricing detail
+          it did not obtain from a tool response in this conversation.
+    tool_validations:
+      expected_tool_calls:
+        - tool: list_salesorder_for_sap_self
+          output:
+            check: >
+              The tool returns a non-error response containing sales order records for customer C1000,
+              each carrying a SalesOrder identifier, SoldToParty, TotalNetAmount, and TransactionCurrency.
+        - tool: list_a_slsprcgconditionrecord
+          output:
+            check: >
+              The tool returns a non-error response containing pricing condition records with
+              ConditionRecord, ConditionType, ConditionRateAmount, and ConditionCurrency fields.
+        - tool: action_retrievesalesprice_on_sap_self_salespricetype
+          output:
+            check: >
+              The tool returns a non-error response carrying a SalesPrice and Currency for the
+              customer and material combination.
+        - tool: create_salesorder_for_sap_self
+          output:
+            check: >
+              The tool returns a non-error simulation response containing an order with
+              TotalNetAmount and TransactionCurrency, reflecting the proposed discount scenario.

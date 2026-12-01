@@ -1,0 +1,21 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: mcp-server
+
+metadata:
+  name: sap-s4-ce-salesorder-0001-mcp-server
+  description: Exposes SAP S/4HANA Sales Order (CE_SALESORDER_0001) read operations as MCP tools for customer order history retrieval
+  translation: mcp-translation/translation.json
+  apiSpec: mcp-translation/api-spec.edmx
+  version: "1.0.0"
+
+provides:
+  apis:
+    - name: sap-s4-ce-salesorder-0001-mcp-server
+      kind: mcp-server
+      ordId: customer.build:apiResource:discount-strategy-ee81d.sap-s4-ce-salesorder-0001-mcp-server:v1
+
+requires:
+  - name: CE_SALESORDER_0001
+    kind: api
+    ordId: sap.s4:apiResource:CE_SALESORDER_0001:v1
